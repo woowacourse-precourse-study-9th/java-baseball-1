@@ -21,4 +21,28 @@ class GameResultTest {
 
         assertThat(result.isCorrect()).isFalse();
     }
+
+    @Test
+    @DisplayName("볼과 스트라이크가 모두 0이면 낫싱이다")
+    void recognizeNothing() {
+        GameResult result = new GameResult(0, 0);
+
+        assertThat(result.isNothing()).isTrue();
+    }
+
+    @Test
+    @DisplayName("볼이 있으면 낫싱이 아니다")
+    void recognizeBallAsNotNothing() {
+        GameResult result = new GameResult(1, 0);
+
+        assertThat(result.isNothing()).isFalse();
+    }
+
+    @Test
+    @DisplayName("스트라이크가 있으면 낫싱이 아니다")
+    void recognizeStrikeAsNotNothing() {
+        GameResult result = new GameResult(0, 1);
+
+        assertThat(result.isNothing()).isFalse();
+    }
 }

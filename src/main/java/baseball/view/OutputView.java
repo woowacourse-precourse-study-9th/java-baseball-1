@@ -13,7 +13,7 @@ public class OutputView {
         int ballCount = result.ballCount();
         int strikeCount = result.strikeCount();
 
-        if (ballCount == 0 && strikeCount == 0) {
+        if (result.isNothing()) {
             System.out.println("낫싱");
             return;
         }
