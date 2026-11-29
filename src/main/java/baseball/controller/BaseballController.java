@@ -15,16 +15,16 @@ public class BaseballController {
     public void run() {
         outputView.printStartMessage();
 
-        while (true) {
+        do {
             play();
+        } while (askRestart());
+    }
 
-            RestartChoice choice =
-                    RestartChoice.from(inputView.readRestartChoice());
+    private boolean askRestart() {
+        RestartChoice choice =
+                RestartChoice.from(inputView.readRestartChoice());
 
-            if (choice == RestartChoice.EXIT) {
-                return;
-            }
-        }
+        return choice == RestartChoice.RESTART;
     }
 
     private void play() {
