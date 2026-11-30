@@ -1,9 +1,9 @@
 package baseball.model;
 
-import baseball.model.number.Numbers;
+import baseball.model.number.BaseballNumbers;
 
+import java.util.Collections;
 import java.util.EnumMap;
-
 import java.util.Map;
 import java.util.Set;
 
@@ -12,11 +12,11 @@ public class Result {
     public static final int GOAL_STRIKE = 3;
     private final Map<Count , Integer> map ;
 
-    public Result(Numbers answerNumbers, Numbers numbers) {
+    public Result(BaseballNumbers answerBaseballNumbers, BaseballNumbers baseBallNumbers) {
 
 
-        int strike = answerNumbers.countStrike(numbers);
-        int ball = answerNumbers.countBall(numbers);
+        int strike = answerBaseballNumbers.countStrike(baseBallNumbers);
+        int ball = answerBaseballNumbers.countBall(baseBallNumbers);
 
         this.map = creatMap(strike,ball);
 
@@ -66,6 +66,6 @@ public class Result {
 
 
     public Set<Count> getKeySet() {
-        return map.keySet();
+        return Collections.unmodifiableSet(map.keySet());
     }
 }

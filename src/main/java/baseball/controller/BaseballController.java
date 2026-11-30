@@ -2,7 +2,7 @@ package baseball.controller;
 
 import baseball.model.JudgeTryAgain;
 import baseball.model.Result;
-import baseball.model.number.Numbers;
+import baseball.model.number.BaseballNumbers;
 import baseball.model.number.RandomIntegersGenerator;
 import baseball.view.InputView;
 import baseball.view.OutputView;
@@ -11,11 +11,11 @@ import java.util.List;
 
 import static baseball.model.StringParser.parseIntegers;
 
+
 public class BaseballController {
 
     private final InputView inputView;
     private final OutputView outputView;
-
     public BaseballController(InputView inputView, OutputView outputView) {
         this.inputView = inputView;
         this.outputView = outputView;
@@ -24,51 +24,49 @@ public class BaseballController {
 
     public void run() {
 
-
+        outputView.printStart();
         JudgeTryAgain retry = new JudgeTryAgain();
 
-        while (retry.oneMore()) {
-            Numbers answerNumbers = createAnswerNumbers();
-            playGame(answerNumbers);
+        do {
+            BaseballNumbers answerBaseballNumbers = createAnswerNumbers();
+            playGame(answerBaseballNumbers);
             outputView.printRightAnswer();
             retry.checkTry(parseIntegers(inputView.readRestartRequest()));
-        }
-
+        } while (retry.shouldRetry());
 
     }
 
 
-    private void playGame(Numbers answerNumbers) {
+    private void playGame(BaseballNumbers answerBaseballNumbers) {
 
         Result result;
         do {
 
-            result = playRound(answerNumbers);
+            result = playRound(answerBaseballNumbers);
             outputView.printRoundResult(result);
 
         } while (!result.hasThreeStrike());
 
     }
 
-    private Result playRound(Numbers answerNumbers) {
+    private Result playRound(BaseballNumbers answerBaseballNumbers) {
 
-        Numbers numbers = createNumbers();
-        return new Result(answerNumbers, numbers);
+        BaseballNumbers baseBallNumbers = createNumbers();
+        return new Result(answerBaseballNumbers, baseBallNumbers);
 
     }
 
-    private Numbers createNumbers() {
-        return new Numbers(readIntegers());
+    private BaseballNumbers createNumbers() {
+        return new BaseballNumbers(readIntegers());
     }
 
     private List<Integer> readIntegers() {
         return parseIntegers(inputView.readUserNumber());
     }
 
-    private Numbers createAnswerNumbers() {
+    private BaseballNumbers createAnswerNumbers() {
 
-        outputView.printStart();
-        return new Numbers(new RandomIntegersGenerator().RandomIntegersGenerator());
+        return new BaseballNumbers(RandomIntegersGenerator.generate());
 
     }
 }

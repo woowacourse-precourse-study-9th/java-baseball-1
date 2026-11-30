@@ -7,8 +7,9 @@ import java.util.List;
 
 public class RandomIntegersGenerator {
 
-
-    public List<Integer> RandomIntegersGenerator() {
+    private RandomIntegersGenerator() {
+    }
+    public static List<Integer> generate() {
 
         List<Integer> computer = new ArrayList<>();
 
@@ -19,7 +20,7 @@ public class RandomIntegersGenerator {
         return computer;
     }
 
-    private void tryAddInteger(List<Integer> computer) {
+    private static void tryAddInteger(List<Integer> computer) {
         int randomNumber = Randoms.pickNumberInRange(1, 9);
 
         if (!computer.contains(randomNumber)) {
@@ -28,7 +29,7 @@ public class RandomIntegersGenerator {
 
     }
 
-    private boolean isSizeLessThan3(List<Integer> computer) {
+    private static boolean isSizeLessThan3(List<Integer> computer) {
         return computer.size() < 3;
     }
 }

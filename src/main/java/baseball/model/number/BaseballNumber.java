@@ -2,11 +2,11 @@ package baseball.model.number;
 
 import java.util.Objects;
 
-public class Number {
+public class BaseballNumber {
 
     private final int number;
 
-    public Number(int number) {
+    public BaseballNumber(int number) {
 
         validNumber(number);
 
@@ -22,7 +22,7 @@ public class Number {
 
 
 
-    public boolean isSame(Number other) {
+    public boolean isSame(BaseballNumber other) {
         return this.number == other.number;
     }
 
@@ -35,8 +35,8 @@ public class Number {
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        Number number1 = (Number) o;
-        return number == number1.number;
+        BaseballNumber baseballNumber1 = (BaseballNumber) o;
+        return number == baseballNumber1.number;
     }
 
     @Override

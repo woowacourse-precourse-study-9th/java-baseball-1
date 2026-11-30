@@ -16,14 +16,18 @@ public class OutputView {
             System.out.println();
             return ;
         }
+        StringBuilder sb = new StringBuilder();
 
         for(Count count : result.getKeySet()){
-
-            System.out.print(result.get(count)+count.getKor()+" ");
+            if(!sb.isEmpty()){
+                sb.append(" ");
+            }
+            sb.append(result.get(count))
+                    .append(count.getKor());
 
         }
 
-        System.out.println();
+        System.out.println(sb);
 
     }
 

@@ -13,7 +13,7 @@ public class JudgeTryAgain {
         this.tryAgain = true;
     }
 
-    public boolean oneMore() {
+    public boolean shouldRetry() {
         return tryAgain;
     }
 

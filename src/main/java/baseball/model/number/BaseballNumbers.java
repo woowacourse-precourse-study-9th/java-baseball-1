@@ -4,48 +4,48 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.IntStream;
 
-public class Numbers {
+public class BaseballNumbers {
 
 
     private static final int NUMBERS_LENGTH = 3;
-    private final List<Number> numbers;
+    private final List<BaseballNumber> baseballNumbers;
 
-    public Numbers(List<Integer> numbers) {
-        this.numbers = transferNumbers(numbers);
+    public BaseballNumbers(List<Integer> numbers) {
+        this.baseballNumbers = transferNumbers(numbers);
     }
 
-    private List<Number> transferNumbers(List<Integer> numbers) {
-        List<Number> numberList = new ArrayList<>();
+    private List<BaseballNumber> transferNumbers(List<Integer> numbers) {
+        List<BaseballNumber> baseballNumberList = new ArrayList<>();
 
         validateNumber(numbers);
 
         for (int number : numbers) {
-            numberList.add(new Number(number));
+            baseballNumberList.add(new BaseballNumber(number));
         }
 
-        return numberList;
+        return baseballNumberList;
 
     }
 
 
-    public int countStrike(Numbers others) {
+    public int countStrike(BaseballNumbers others) {
         return (int) IntStream.range(0, NUMBERS_LENGTH)
                 .filter(index -> isSameNumberAndIndex(others, index))
                 .count();
     }
 
-    private boolean isSameNumberAndIndex(Numbers others, int index) {
+    private boolean isSameNumberAndIndex(BaseballNumbers others, int index) {
 
         return getNumber(index).isSame(others.getNumber(index));
 
     }
 
-    private Number getNumber(int index) {
-        return numbers.get(index);
+    private BaseballNumber getNumber(int index) {
+        return baseballNumbers.get(index);
     }
 
 
-    public int countBall(Numbers others) {
+    public int countBall(BaseballNumbers others) {
 
         return (int) IntStream.range(0,NUMBERS_LENGTH)
                 .filter(index -> isSameNumberNotSameIndex(others,index))
@@ -53,9 +53,9 @@ public class Numbers {
 
     }
 
-    private boolean isSameNumberNotSameIndex(Numbers others, int index) {
+    private boolean isSameNumberNotSameIndex(BaseballNumbers others, int index) {
 
-        return numbers.contains(others.getNumber(index)) && !isSameNumberAndIndex(others,index);
+        return baseballNumbers.contains(others.getNumber(index)) && !isSameNumberAndIndex(others,index);
     }
 
 
